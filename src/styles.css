@@ -260,3 +260,21 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Lesson 6.5.3 — prevent wide tab and title content from expanding the mobile canvas. */
+.workspace,.lesson-stage,.lesson-card,.lesson-content,.hero-layout,.hero-layout>*{min-width:0}
+@media(max-width:850px){
+  .topbar{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .course-select{min-width:0;max-width:100%}
+  .course-select .crumb{display:inline}
+  .course-select .crumb-sep,.course-select .crumb-current{display:none}
+  .lesson-stage{width:100%;overflow:hidden}
+  .lesson-card{max-width:100%}
+  .hero-layout h1,.hero-layout h2,.hero-layout .lead{max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:600px){
+  .workspace{padding-inline:8px}
+  .lesson-stage{padding:52px 4px 12px}
+  .lesson-content{padding:26px 22px}
+  .hero-layout h1{font-size:clamp(34px,10vw,44px);letter-spacing:-.04em}
+}

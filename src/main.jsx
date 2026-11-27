@@ -9,9 +9,15 @@ import {
   VolumeX,
   X,
   Target,
-  Filter,
-  Layers,
-  ShieldCheck,
+  Scale,
+  Cpu,
+  Globe,
+  TrendingUp,
+  Radar,
+  LineChart,
+  GitFork,
+  Landmark,
+  Repeat,
 } from "lucide-react";
 import { useLessonAudio } from "../../shared/useLessonAudio";
 import "./styles.css";
@@ -24,88 +30,125 @@ const illustrationFiles = import.meta.glob("./assets/illustrations/*.png", {
 const img = (n) => illustrationFiles[`./assets/illustrations/${n}.png`];
 
 const tabs = [
-  "The potluck rule",
-  "Where deposits come from",
-  "The three-step pipeline",
-  "Don't wait for closure",
+  "Road trip weather",
+  "Four categories",
+  "Why monitoring matters",
+  "Monitoring system",
+  "Governance vs. Agile",
   "Exam lens",
 ];
 
 const reveals = {
   hook: {
-    title: "Lesson 6.5.3 — Update Organizational Process Assets (OPAs)",
-    text: "Organizational process assets work the same way. Every project withdraws from this shared library on day one — templates, checklists, playbooks, policies, estimating databases, risk and trigger libraries, the lessons repository. Enabler 6.3 names the matching deposit obligation: projects that only withdraw leave the organization exactly as smart as they found it.",
-    image: "potluck-table-deposit",
+    title: "Lesson 6.5.3 — Continually Review the External Business Environment for Impacts on Project Scope/Backlog",
+    text: "One of the biggest mistakes in project management is assuming that once scope is set, it stays fixed. The external business environment is constantly evolving — new regulations are introduced, markets shift, technologies disrupt, and geopolitical events reshape supply chains overnight. Continual review ensures you're never caught off guard — you adapt early, realign scope, and keep the project safe.",
+    image: "road-trip-weather",
   },
-  monitoring: {
-    title: "Where the Deposits Actually Come From",
-    text: "OPA updates appear as an output of nearly every monitoring process in this module, because monitoring is where practice gets tested hard enough to learn from. It's the friction of actually running the work — not the planning of it — that produces something worth depositing back into the library.",
-    image: "monitoring-deposits-feed",
-  },
-  timing: {
-    title: "Timing: Don't Wait for Closure",
-    text: "Do not wait for closure — assets ship when the learning is proven. A lesson that's genuinely validated in month three of a project shouldn't sit in someone's notes until the project wraps up months later. The moment it's proven, it's ready to deposit — for the current project's own later phases, and for whichever other project might need it next week.",
-    image: "proven-midproject-timing",
+  matters: {
+    title: "Why Continuous Monitoring Matters",
+    text: "It helps teams identify risks early, catching potential issues before they escalate into major problems. It also enables them to capitalize on opportunities, such as emerging technologies or market shifts that can create added value. Ongoing monitoring ensures regulatory compliance, reducing the risk of costly violations, and keeps the project strategically aligned with business objectives and external realities as conditions change.",
+    image: "scanning-outcomes-radar",
   },
   exam: {
     title: "Synthesis (Exam Lens)",
-    text: "Organizational process assets are the organization's accumulated project capability — templates, checklists, playbooks, policies, estimating databases, risk and trigger libraries, the lessons repository. Every project withdraws from this library; enabler 6.3 names the matching deposit obligation. OPA updates come out of monitoring processes, because monitoring is where practice gets tested hard enough to learn from. The pipeline turns raw lessons into real assets: curate for reuse value, generalize to strip project specifics and keep the pattern, and version and own through a named steward. And the timing rule is simple: assets ship when the learning is proven, not when the project happens to close.",
-    image: "exam-opa-potluck",
+    text: "Continually reviewing the external business environment means maintaining an ongoing process of scanning, analyzing, and responding to regulations and compliance, technological advances, geopolitical events, and market shifts. It's continuous environmental scanning, not a one-off activity — helping teams catch risks early, capitalize on opportunities, stay compliant, and remain strategically aligned. Establishing a monitoring system means implementing continuous monitoring processes, analyzing emerging trends, and adapting scope or backlog accordingly. How that adaptation happens depends on governance model: traditional projects route changes through formal steering committee approval at defined intervals, while agile teams let the Product Owner monitor and reprioritize the backlog continuously.",
+    image: "exam-external-review",
     bullets: [
-      "OPAs: templates, checklists, playbooks, policies, estimating databases, risk/trigger libraries, lessons repository",
-      "Every project withdraws; enabler 6.3 names the matching deposit obligation",
-      "OPA updates come from monitoring processes — where practice gets tested hard enough to learn from",
-      "Three-step pipeline: curate (reuse value), generalize (strip specifics, keep the pattern), version and own (named steward, credited project)",
-      "Assets ship when the learning is proven, not held until project closure",
+      "Four external factor categories: regulations and compliance, technological advances, geopolitical events, market shifts",
+      "This is continuous environmental scanning, never a one-off activity",
+      "Three-step monitoring system: implement continuous monitoring processes, analyze emerging trends, adapt scope or backlog",
+      "Traditional governance: formal steering committee review and approval at defined intervals. Agile: Product Owner monitors continuously and reprioritizes the backlog as new information emerges",
     ],
   },
 };
 
-const pipelineSteps = [
+const categories = [
   {
-    title: "1. Curate",
-    text: "Select the learning with reuse value. Ten excellent assets beat a hundred entries nobody reads — asset libraries die of volume more often than scarcity.",
-    image: "pipeline-curate",
-    icon: Filter,
+    title: "1. Regulations and Compliance",
+    text: "Laws, industry standards, or tax changes.",
+    image: "category-regulations",
+    icon: Scale,
   },
   {
-    title: "2. Generalize",
-    text: "Strip the project specifics, keep the pattern. A lesson tied too tightly to one project's exact circumstances helps nobody else.",
-    image: "pipeline-generalize",
-    icon: Layers,
+    title: "2. Technological Advances",
+    text: "New tools, platforms, or disruptive innovations.",
+    image: "category-technology",
+    icon: Cpu,
   },
   {
-    title: "3. Version and Own",
-    text: "Assets enter through a steward — the PMO or a named owner — versioned, with the contributing project credited. Governance light enough not to deter contribution, firm enough to keep the library trustworthy.",
-    image: "pipeline-version-own",
-    icon: ShieldCheck,
+    title: "3. Geopolitical Events",
+    text: "Trade restrictions, instability, or new policies.",
+    image: "category-geopolitical",
+    icon: Globe,
+  },
+  {
+    title: "4. Market Shifts",
+    text: "Competitor moves, customer preferences, or economic changes.",
+    image: "category-market-shifts",
+    icon: TrendingUp,
+  },
+];
+
+const systemSteps = [
+  {
+    title: "1. Implement Continuous Monitoring Processes",
+    text: "Environmental scanning (reports, news, alerts), SWOT analysis to evaluate impact, and dashboards for real-time monitoring.",
+    image: "system-monitoring-process",
+    icon: Radar,
+  },
+  {
+    title: "2. Analyze Emerging Trends",
+    text: "Use predictive analytics and trend analysis tools to identify which patterns could reshape scope or backlog.",
+    image: "system-analyze-trends",
+    icon: LineChart,
+  },
+  {
+    title: "3. Adapt Scope or Backlog",
+    text: "Agile: reprioritize backlog, adjust sprint planning. Traditional: update baselines, revise scope documents.",
+    image: "system-adapt-scope",
+    icon: GitFork,
+  },
+];
+
+const governanceModels = [
+  {
+    title: "1. Traditional Governance",
+    text: "Steering Committees or governance bodies review external changes at defined intervals. Any adjustments to scope, cost, or schedule baselines must be formally analyzed and approved before implementation. Example: a new international tariff requires the steering committee to approve alternative supplier arrangements and updated cost baselines.",
+    image: "governance-traditional",
+    icon: Landmark,
+  },
+  {
+    title: "2. Agile Approach",
+    text: "Change is addressed continuously. The Product Owner actively monitors external conditions and collaborates with the team to adjust the Product Backlog as new information emerges. Sprint planning and retrospectives ensure external realities are regularly reflected in delivery decisions. Example: a new data privacy law triggers immediate backlog reprioritization to introduce compliance-related user stories.",
+    image: "governance-agile",
+    icon: Repeat,
   },
 ];
 
 const quizzes = [
   {
-    q: "Scenario: A project team dumps every raw lesson from their retrospectives and post-mortems directly into the organization's asset library, without filtering, generalizing, or removing project-specific details. Within a year, the library has thousands of entries, and most team members have stopped checking it because it's too cluttered to be useful. What does this scenario best illustrate?",
+    q: "Scenario: A project manager reads industry news and receives alerts about a competitor's product launch, but never formally evaluates what impact this might have on the project, nor updates any dashboard or scope document as a result. What step in establishing a monitoring system is missing?",
     a: [
-      "The library failed because it didn't have enough entries to be genuinely useful",
-      "Asset libraries die of volume more often than scarcity — raw, uncurated lessons dumped in without curation or generalization make the library too cluttered to actually use",
-      "The team should have waited until project closure to add anything to the library",
-      "The problem is that no steward or owner reviewed the individual project's contributions for credit",
+      "Implementing continuous monitoring processes, since the news and alerts weren't real environmental scanning",
+      "Analyzing emerging trends and adapting scope or backlog — awareness of the event alone doesn't evaluate impact or translate into an actual scope/backlog adjustment",
+      "Nothing is missing — reading news and receiving alerts is sufficient to establish a monitoring system",
+      "The governance model, since agile and traditional approaches handle this differently",
     ],
     c: 1,
-    g: "Correct! This is exactly the volume failure mode this lesson warns about — raw lessons, uncurated and ungeneralized, don't become assets just by being added to a shared space. Ten excellent, curated assets are worth more than thousands of raw, cluttered entries.",
-    b: "Reconsider — the library had plenty of entries, so scarcity wasn't the problem; timing (waiting for closure) isn't what's being tested here; and the core issue is curation and generalization, not simply a missing credit step.",
+    g: "Correct! Environmental scanning (the news and alerts) is only the first step — without analyzing what the trend actually means and then adapting scope or backlog accordingly, awareness alone changes nothing about the project.",
+    b: "Reconsider — the scanning step (reading news, receiving alerts) was actually happening; the gap is in the analysis and adaptation steps that should follow it, not the governance model, which doesn't change what's missing here.",
   },
   {
-    q: "Scenario: A project team validates a genuinely useful estimating adjustment in month three of a twelve-month project. The project manager decides to hold onto this learning and add it to the organization's estimating database only once the project formally closes, reasoning that \"we'll do all our OPA updates at the end.\" What is the drawback of this approach?",
+    q: "Scenario: A new data privacy law is announced mid-project. The project is being run using an agile approach with a Product Owner and regular sprint cycles. What is the most appropriate way to respond, based on this lesson?",
     a: [
-      "There is no drawback — OPA updates are meant to be batched and submitted only at project closure",
-      "Waiting until closure means the proven learning sits unused for months, unavailable to other projects (or even this project's own later phases) that could benefit from it sooner",
-      "The drawback is that estimating databases specifically should never be updated mid-project, regardless of when a lesson is proven",
-      "There is no drawback, since organizational process assets only have value once a project is fully closed",
+      "Wait for the next formally scheduled steering committee meeting before making any changes to the backlog",
+      "The Product Owner monitors the change and collaborates with the team to reprioritize the backlog promptly, introducing compliance-related user stories as needed",
+      "Continue with the current sprint plan unchanged, since external regulatory changes don't affect backlog priority",
+      "Formally analyze and approve the change through a governance body before any backlog adjustment can occur",
     ],
     c: 1,
-    g: "Correct! Assets ship when the learning is proven, not when the project happens to close — waiting means a validated, useful lesson sits idle for months instead of helping other projects (or this one) right away.",
-    b: "Reconsider — OPA updates aren't meant to be batched only at closure; nothing about estimating databases specifically requires waiting; and assets have value the moment they're proven, not only once a project ends.",
+    g: "Correct! In agile environments, the Product Owner actively monitors external conditions and adjusts the backlog continuously — waiting for a scheduled committee meeting or formal governance approval is the traditional pattern, not the agile one.",
+    b: "Reconsider — waiting for a scheduled meeting or formal governance approval describes the traditional governance pattern, not agile; and a new data privacy law is exactly the kind of external factor that should prompt backlog reprioritization, not be ignored.",
   },
 ];
 
@@ -201,18 +244,23 @@ function Quiz({ d, finish }) {
 
 function App() {
   const [s, setS] = useState(0);
-  const [done, setDone] = useState(Array(5).fill(false));
+  const [done, setDone] = useState(Array(6).fill(false));
   const [modal, setModal] = useState(null);
   const [quiz, setQuiz] = useState(null);
   const [sound, setSound] = useState(true);
-  const [pipelineRead, setPipelineRead] = useState(Array(3).fill(false));
-  const [timingReviewed, setTimingReviewed] = useState(false);
+  const [catRead, setCatRead] = useState(Array(4).fill(false));
+  const [sysRead, setSysRead] = useState(Array(3).fill(false));
+  const [govRead, setGovRead] = useState(Array(2).fill(false));
 
   useLessonAudio(sound);
 
   const mark = (i = s) =>
     setDone((d) => d.map((x, j) => (j === i ? true : x)));
-  const go = (i) => i >= 0 && i < 5 && (i <= s + 1 || done[i - 1]) && setS(i);
+  const go = (i) => i >= 0 && i < 6 && (i <= s + 1 || done[i - 1]) && setS(i);
+
+  useEffect(() => {
+    if (s === 1 && catRead.every(Boolean)) mark(1);
+  }, [catRead, s]);
 
   let c;
 
@@ -220,61 +268,101 @@ function App() {
     c = (
       <div className="hero-layout">
         <div>
-          <p className="eyebrow">Lesson 6.5.3 — Update Organizational Process Assets (OPAs)</p>
-          <h1>A neighborhood potluck works only because people also bring a dish.</h1>
+          <p className="eyebrow">Lesson 6.5.3 — Continually Review the External Business Environment for Impacts on Project Scope/Backlog</p>
+          <h1>Think of it like keeping an eye on the weather during a road trip.</h1>
           <p className="lead">
-            A neighborhood potluck works only because the people who eat from the table also bring a dish. If everyone just showed up hungry and never contributed anything, the table would be empty within a month.
+            Think of it like keeping an eye on the weather during a road trip. If you don't monitor the forecast, you may suddenly find yourself driving straight into a storm.
           </p>
           <button
             className="primary-cta"
             disabled={done[0]}
             onClick={() => !done[0] && setModal("hook")}
           >
-            {done[0] ? "Matching deposit obligation reviewed" : "Reveal matching deposit obligation"}{" "}
+            {done[0] ? "External risk revealed" : "Reveal external risk"}{" "}
             <ArrowRight size={18} />
           </button>
         </div>
-        <img className="lesson-art" src={img("potluck-table-deposit")} alt="Potluck table OPA analogy" />
+        <img className="lesson-art" src={img("road-trip-weather")} alt="Road trip weather monitoring" />
       </div>
     );
 
   if (s === 1)
     c = (
-      <div className="hero-layout">
-        <div>
-          <h2>Where the Deposits Actually Come From</h2>
-          <p className="lead">
-            OPA updates aren't a separate task bolted onto the end of a project. They come from somewhere very specific.
-          </p>
-          <button
-            className="primary-cta"
-            disabled={done[1]}
-            onClick={() => !done[1] && setModal("monitoring")}
-          >
-            {done[1] ? "Monitoring output engine reviewed" : "Reveal where deposits come from"}{" "}
-            <ArrowRight size={18} />
-          </button>
+      <div className="wide-page">
+        <h2>Four Categories of External Factors</h2>
+        <p className="lead">
+          This is not a one-off activity — it's continuous environmental scanning across four categories. Click each to explore.
+        </p>
+        <div className="card-grid four">
+          {categories.map((cat, i) => {
+            const Icon = cat.icon;
+            const isRead = catRead[i];
+            return (
+              <button
+                className={`click-card ${isRead ? "read" : ""}`}
+                onClick={() => {
+                  setCatRead((r) => r.map((v, j) => (j === i ? true : v)));
+                  setModal({
+                    title: cat.title,
+                    text: cat.text,
+                    image: cat.image,
+                  });
+                }}
+                key={cat.title}
+              >
+                <span className="card-icon">
+                  <Icon size={28} />
+                </span>
+                <strong>{cat.title}</strong>
+                {isRead ? (
+                  <Check className="card-arrow check" size={20} />
+                ) : (
+                  <ArrowRight className="card-arrow" size={20} />
+                )}
+              </button>
+            );
+          })}
         </div>
-        <img className="lesson-art" src={img("monitoring-deposits-feed")} alt="Monitoring feeding OPA" />
       </div>
     );
 
   if (s === 2)
     c = (
+      <div className="hero-layout">
+        <div>
+          <h2>Why Continuous Monitoring Matters</h2>
+          <p className="lead">
+            External conditions don't change once — they evolve. Continuous monitoring allows project managers to stay ahead rather than react late.
+          </p>
+          <button
+            className="primary-cta"
+            disabled={done[2]}
+            onClick={() => !done[2] && setModal("matters")}
+          >
+            {done[2] ? "Strategic outcomes revealed" : "Reveal strategic outcomes"}{" "}
+            <ArrowRight size={18} />
+          </button>
+        </div>
+        <img className="lesson-art" src={img("scanning-outcomes-radar")} alt="Strategic scanning radar" />
+      </div>
+    );
+
+  if (s === 3)
+    c = (
       <div className="wide-page">
-        <h2>The Pipeline: Curate, Generalize, Version</h2>
+        <h2>How to Establish a Monitoring System</h2>
         <p className="lead">
-          Raw lessons do not belong in the asset library — assets do. Three honest steps turn one into the other. Click each to explore.
+          Three steps turn "keeping an eye on things" into an actual system. Click each to explore.
         </p>
         <div className="card-grid three">
-          {pipelineSteps.map((step, i) => {
+          {systemSteps.map((step, i) => {
             const Icon = step.icon;
-            const isRead = pipelineRead[i];
+            const isRead = sysRead[i];
             return (
               <button
                 className={`click-card ${isRead ? "read" : ""}`}
                 onClick={() => {
-                  setPipelineRead((r) => r.map((v, j) => (j === i ? true : v)));
+                  setSysRead((r) => r.map((v, j) => (j === i ? true : v)));
                   setModal({
                     title: step.title,
                     text: step.text,
@@ -296,65 +384,84 @@ function App() {
             );
           })}
         </div>
-        {pipelineRead.every(Boolean) && (
+        {sysRead.every(Boolean) && (
           <button
             className="knowledge-cta centered"
             onClick={() => setQuiz(0)}
           >
-            <Target size={18} /> {done[2] ? "Retake knowledge check" : "Start knowledge check"}{" "}
+            <Target size={18} /> {done[3] ? "Retake knowledge check" : "Start knowledge check"}{" "}
             <ArrowRight size={18} />
           </button>
         )}
       </div>
     );
 
-  if (s === 3)
+  if (s === 4)
     c = (
-      <div className="hero-layout">
-        <div>
-          <h2>Timing: Don't Wait for Closure</h2>
-          <p className="lead">
-            One more detail changes when a deposit actually happens — and it isn't at the end.
-          </p>
+      <div className="wide-page">
+        <h2>Governance vs. Agile Approaches</h2>
+        <p className="lead">
+          How external changes get handled depends heavily on the project's governance model. Click each to explore.
+        </p>
+        <div className="card-grid two">
+          {governanceModels.map((gov, i) => {
+            const Icon = gov.icon;
+            const isRead = govRead[i];
+            return (
+              <button
+                className={`click-card ${isRead ? "read" : ""}`}
+                onClick={() => {
+                  setGovRead((r) => r.map((v, j) => (j === i ? true : v)));
+                  setModal({
+                    title: gov.title,
+                    text: gov.text,
+                    image: gov.image,
+                  });
+                }}
+                key={gov.title}
+              >
+                <span className="card-icon">
+                  <Icon size={28} />
+                </span>
+                <strong>{gov.title}</strong>
+                {isRead ? (
+                  <Check className="card-arrow check" size={20} />
+                ) : (
+                  <ArrowRight className="card-arrow" size={20} />
+                )}
+              </button>
+            );
+          })}
+        </div>
+        {govRead.every(Boolean) && (
           <button
-            className="primary-cta"
-            onClick={() => setModal("timing")}
+            className="knowledge-cta centered"
+            onClick={() => setQuiz(1)}
           >
-            {timingReviewed ? "Timing rule reviewed" : "Reveal timing rule"}{" "}
+            <Target size={18} /> {done[4] ? "Retake knowledge check" : "Start knowledge check"}{" "}
             <ArrowRight size={18} />
           </button>
-          {timingReviewed && (
-            <button
-              className="knowledge-cta"
-              style={{ marginTop: 14 }}
-              onClick={() => setQuiz(1)}
-            >
-              <Target size={18} /> {done[3] ? "Retake knowledge check" : "Start knowledge check"}{" "}
-              <ArrowRight size={18} />
-            </button>
-          )}
-        </div>
-        <img className="lesson-art" src={img("proven-midproject-timing")} alt="Proven learning timing" />
+        )}
       </div>
     );
 
-  if (s === 4)
+  if (s === 5)
     c = (
       <div className="exam-layout">
         <div className="exam-visual">
-          <img src={img("exam-opa-potluck")} alt="Potluck exam synthesis" />
+          <img src={img("exam-external-review")} alt="Road trip synthesis" />
         </div>
         <div>
           <h2>Synthesis (Exam Lens)</h2>
           <p className="lead">
-            Back to that potluck table one more time — because a project that only ever eats leaves the organization exactly as hungry as it found it.
+            Back to that road trip one more time — because the storm was never going to wait for a scheduled check-in.
           </p>
           <button
             className="primary-cta"
-            disabled={done[4]}
+            disabled={done[5]}
             onClick={() => setModal("exam")}
           >
-            {done[4] ? "Exam review complete" : "Reveal exam enablers"}{" "}
+            {done[5] ? "Exam review complete" : "Reveal exam enablers"}{" "}
             <ArrowRight size={18} />
           </button>
         </div>
@@ -367,18 +474,18 @@ function App() {
         <div className="course-select">
           <span className="crumb">Module 6</span>
           <span className="crumb-sep">/</span>
-          <span className="crumb-current">Lesson 6.5.3 — Update Organizational Process Assets (OPAs)</span>
+          <span className="crumb-current">Lesson 6.5.3 — Continually Review the External Business Environment for Impacts on Project Scope/Backlog</span>
         </div>
         <div className="module-progress">
           <div>
             {Array.from({ length: 10 }, (_, i) => (
               <span
                 className={`progress-dot ${
-                  i < 6 ? "done" : i === 6 ? "active" : ""
+                  i < 9 ? "done" : i === 9 ? "active" : ""
                 }`}
                 key={i}
               >
-                {i < 6 ? <Check size={10} /> : <span />}
+                {i < 9 ? <Check size={10} /> : <span />}
               </span>
             ))}
           </div>
@@ -398,7 +505,7 @@ function App() {
         <section className="lesson-stage">
           <article className="lesson-card">
             <div className="section-tabs">
-              <p>SECTION {s + 1} OF 5</p>
+              <p>SECTION {s + 1} OF 6</p>
               <div>
                 {tabs.map((x, i) => (
                   <button
@@ -431,7 +538,7 @@ function App() {
               <button
                 className={`primary-button ${done[s] ? "unlocked" : ""}`}
                 disabled={!done[s]}
-                onClick={() => s < 4 && go(s + 1)}
+                onClick={() => s < 5 && go(s + 1)}
               >
                 Continue <ArrowRight size={16} />
               </button>
@@ -445,9 +552,8 @@ function App() {
           close={() => setModal(null)}
           onComplete={() => {
             if (modal === "hook") mark(0);
-            if (modal === "monitoring") mark(1);
-            if (modal === "timing") setTimingReviewed(true);
-            if (modal === "exam") mark(4);
+            if (modal === "matters") mark(2);
+            if (modal === "exam") mark(5);
           }}
         />
       )}
@@ -455,7 +561,7 @@ function App() {
         <Quiz
           d={quizzes[quiz]}
           finish={() => {
-            mark(quiz === 0 ? 2 : 3);
+            mark(quiz === 0 ? 3 : 4);
             setQuiz(null);
           }}
         />
